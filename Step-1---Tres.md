@@ -41,7 +41,7 @@ We rename `Program.fs` to `App.fs`, and in this file, we provide the contents fr
         host.Run()
         0
 
-The `Startup` class is exactly the same as the C# version, though it appears much differently.  The `UseNancy()` method returns quite a complex result, but the parameter to the `UseOwin()` method expects an `Action<>`; by definition, this returns `void`*.  In F#, there is no implicit throwaway of results**; you must explicitly mark results that should be ignored.  `UseNancy` also expects an `Action<>`, so we end up with an extra lambda and two `ignore`s to accomplish the same thing.
+The `Startup` class is exactly the same as the C# version, though it appears much differently.  The `UseNancy()` method returns quite a complex result, but the parameter to the `UseOwin()` method expects an `Action<>`; by definition, this returns `void`\*.  In F#, there is no implicit throwaway of results\**; you must explicitly mark results that should be ignored.  `UseNancy` also expects an `Action<>`, so we end up with an extra lambda and two `ignore`s to accomplish the same thing.
 
 The `App` module is also new.  F# modules can be thought of as static classes (if you use one from C#, that's what they look like).  An F# source file must start with either a namespace or module declaration; also, any code (`let`, `do`, `member`, etc.) cannot be simply in a namespace.  We start with the `Tres` namespace so that our `Startup` class's full name will be `Tres.Startup`, so we have to define a module for our `let` binding / entry point.
 
