@@ -10,3 +10,5 @@ Establish a web request response with the least possible / complex code
 | Language | C# | C# | F# | F# |
 | Server | Kestrel | Kestrel | Kestrel | Kestrel |
 | Framework | ASP.NET Core | Nancy | Nancy | Freya |
+| Views | Razor | SSVE | SSVE | tbd |
+| Default Namespace | `Uno` | `Dos` | `Tres` | `Quatro` |
