@@ -4,6 +4,10 @@ For "Hello World" in each environment, we'll create an empty .NET Core console a
 
 All projects were created using `dotnet new -t console -l C#` (or `F#`).
 
-**Uno** - [[In Depth|Step-1-Uno]]
+**Uno** - [[In Depth|Step-1---Uno]]
+
+**Dos** - [[In Depth|Step-1---Dos]]
+
+**Tres** - [[In Depth|Step-1---Tres]]
 
 _TODO: stopped here_
