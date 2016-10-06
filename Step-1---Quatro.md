@@ -80,7 +80,7 @@ Still within `module App =`...
         host.Run()
         0
 
-This is the familiar `Startup` class from Tres, except that the `Configure()` method uses the Freya implementation instead of the Nancy implementation.  Notice that the middleware function uses the router as the hook into the pipeline; that is how we get the OWIN request to be handled by Freya.
+This is the familiar `Startup` class from Tres, except that the `Configure()` method uses the Freya implementation instead of the Nancy implementation.  Notice that the middleware function uses the router as the hook into the pipeline; that is how we get the OWIN request to be handled by Freya.  Notice how much closer to idiomatic F# this code has become; the only place we had to `ignore` anything was the "seam" where we interoperated with the OWIN library.
 
 `dotnet run` should succeed at this point, and localhost:5000 should display our Hello World message.
 
