@@ -35,7 +35,7 @@ The frameworks sections needs some attention as well:
 
 These imports allow us to use some Freya dependencies that target Portable Class Libraries (PCLs) that are supported by .NET Core.  Finally, while we're there, change "Program.fs" to "App.fs" in the compiled file list, as we'll rename `Program.fs` to `App.fs` to remain consistent among the projects.
 
-Now, for App.fs:
+Now, for `App.fs`:
 
     namespace Quatro
     
@@ -47,7 +47,7 @@ Now, for App.fs:
 
 `Freya.Core` gives us the `freya` computation expression, which we will use for the main part of our request handling.  `Freya.Machines.Http` provides the `freyaMachine` computation expression, which allows us to define our request-response.  `Freya.Routers.Uri.Template` provides the `freyaRouter` computation expression, where we assign an HTTP machine to a URL route pattern.
 
-continuing on...
+Continuing on...
 
     module App =
       let hello =
@@ -85,5 +85,5 @@ This is the familiar `Startup` class from Tres, except that the `Configure()` me
 `dotnet run` should succeed at this point, and localhost:5000 should display our Hello World message.
 
 [[Back to Step 1|Step-1]]
-
+---
 \* - Huge props go to @neoeinstein for documenting these settings in [this Gist](https://gist.github.com/neoeinstein/66c2c8ace158b3e701e206e172e91f8b).  I had not seen the PCL compat package _or_ an import for "net452" in .NET Core before this.
