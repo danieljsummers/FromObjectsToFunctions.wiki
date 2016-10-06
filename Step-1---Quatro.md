@@ -85,5 +85,7 @@ This is the familiar `Startup` class from Tres, except that the `Configure()` me
 `dotnet run` should succeed at this point, and localhost:5000 should display our Hello World message.
 
 [[Back to Step 1|Step-1]]
+
 ---
+
 \* - Huge props go to @neoeinstein for documenting these settings in [this Gist](https://gist.github.com/neoeinstein/66c2c8ace158b3e701e206e172e91f8b).  I had not seen the PCL compat package _or_ an import for "net452" in .NET Core before this.
