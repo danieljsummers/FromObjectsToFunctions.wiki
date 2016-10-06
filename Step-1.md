@@ -10,4 +10,4 @@ All projects were created using `dotnet new -t console -l C#` (or `F#`).
 
 **Tres** - [[In Depth|Step-1---Tres]]
 
-_TODO: stopped here_
+**Quatro** - [[In Depth|Step-1---Quatro]]
