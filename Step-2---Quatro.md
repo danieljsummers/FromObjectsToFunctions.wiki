@@ -95,3 +95,7 @@ You can [review the entire set of types](https://github.com/danieljsummers/FromO
 ---
 
 \* - `string` is a primitive for our purposes here.
+
+\** - If our DU condition is not unique, it would need to be qualified.  For example, if we were to add a "Draft" `CommentStatus` so we could auto-save comment text while the visitor was typing\***, we would need to change the `Empty` property to assign `PostStatus.Draft` instead.  Again, though, the compiler would help us spot that right away.
+
+\*** - This is a really bad idea; don't do this.
