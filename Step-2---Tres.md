@@ -81,6 +81,11 @@ F# requires record types to always have all fields defined.  F# also provides a 
 
 .  Note the default values for `Permalink`: in C#, it's null, but in F#, it's an empty string.  Now, certainly, you can use `String.IsNullOrEmpty()` to check for both of those, but we'll see some advantages to this lack of nullability as we continue to develop this project.
 
+A few syntax notes:
+- Attributes in F# are represented between `[<` `>]` pairs, as opposed to `[` `]` pairs in C#.  You see that with the `JsonProperty` attribute on the `Id` field.
+- `[]` represents an empty list in F#.  An F# list (as distinguished from `System.Collections.List` or `System.Collections.Generic.List<T>`) is also an immutable data structure; it consists of a head element, and a tail list.  It can be constructed by creating a new list with an element as its head and the existing list as its tail, and deconstructed by processing the head, then processing the head of the tail, etc.  (There are operators and functions to support that; we'll definitely use those as we go along.)  Items in a list are separated by semicolons; `[ "one"; "two"; "three" ]` represents a `string list` with three items.  It supports most all the collection operations you would expect, but there are some differences.
+- While not demonstrated here, arrays are defined between `[|` `|]` pairs, also with elements separated by semicolons.
+
 Before continuing on to [[Quatro|Step-2---Quatro]], you should familiarize yourself with the [types in this step](https://github.com/danieljsummers/FromObjectsToFunctions/blob/8a33bdc2f7a0ecaadef51358a32d1652b169ae7f/src/3-Nancy-FSharp/Entities.fs).
 
 [[Back to Step 2|Step-2]]
