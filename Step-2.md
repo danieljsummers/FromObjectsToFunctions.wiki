@@ -22,8 +22,20 @@ As far as relationships among these entities:
 - Posts can be assigned to multiple Categories (and can have multiple Comments, as implied above)
 - Revisions (Posts and Pages) will track the date/time of the revision and the text of the post or page as of that time
 
-Both Uno and Dos will use the same C# model.  For Tres, we'll convert classes to F# record types (and `null` checks to `Option`s).  For Quatro, if the storage driver supports it (_research ongoing_), we'll look at making concrete types for some of these primitives, making it more difficult to represent an invalid state within our model.
+Both Uno and Dos will use the same C# model.  For Tres, we'll convert classes to F# record types (and `null` checks to `Option`s).  For Quatro, we'll make some concrete types for some of these primitives, making it more difficult to represent an invalid state within our model.  (We'll also deal with the implications of those in step 3.)
 
 #### Implementation Notes
 
-_TODO:_
+Our C# data model looks very much like one you'd see in an Entity Framework project.  The major difference is that what would be the navigation properties; collections (ex. the `Revisions` collection in the `Page` and `Post`) are part of the type, rather than a `Revision` being its own entity, while parent navigation properties (ex. `WebLog` for entities that define a `WebLogId` property) do not exist.  Even if you are unfamiliar with Entity Framework, you will likely easily see how this model could be represented in a relational database.
+
+Some other design decisions:
+- We will use strings (created from `Guid`s) as our Ids for entities
+- Authorization levels, post statuses, and comment statuses are represented as strings, but we provide a means to avoid magic strings in the code while dealing with these
+
+#### Project-Specific Notes
+
+**Uno / Dos** - [[In Depth|Step-2---Uno-Dos]]
+
+**Tres** - [[In Depth|Step-2---Tres]]
+
+**Quatro** - [[In Depth|Step-2---Quatro]]
