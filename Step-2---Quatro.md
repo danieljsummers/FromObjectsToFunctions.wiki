@@ -1,0 +1,9 @@
+### Quatro - Step 2
+
+As we [[converted our model to F#|Step-2---Tres]], we brought in some immutability.  What we created can form the basis of a fully operational F# application; but we can do better.  For example, given "faad05f6-c539-44b7-9e94-1b68da4bba57" - quick!  Is it a post Id?  A page Id?  The text of a really lame blog post?  Also, what is to prevent us from using a `CommentStatus` value in a spot where a `PostStatus` should go?  (Do you really want your own post to be able to be flagged as spam?)
+
+To be sure, these same problems exist in most OO realms, and developers manage to keep all the strings separate.  However, just as immutability gets rid of `null` checks, F# has features that go even further, and can help us create a model where invalid states cannot be represented.  _F# for Fun and Profit_ has a great series on [Designing with Types](http://fsharpforfunandprofit.com/series/designing-with-types.html), and I highly recommend reading it; it goes into way more depth that we're going to at this point.
+
+The language feature we're going to use is called **discriminated unions** (or "DUs" for short).  You've probably dealt with `enum`s in C#; that is the closest parallel to DUs, but there are significant differences.  Like `enum`s, DUs are an exhaustive list of all expected/valid values.  Unlike `enum`s, though, they are not wrappers over another type; they are their own type.  Also, each condition does not have to have the same type; it's perfectly valid to have a DU with one condition that has one type (or no type at all), and other condition with a completely different type.  (We don't use that with these types.)
+
+_TODO: stopped here_ 
