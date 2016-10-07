@@ -31,6 +31,7 @@ Our C# data model looks very much like one you'd see in an Entity Framework proj
 Some other design decisions:
 - We will use strings (created from `Guid`s) as our Ids for entities
 - Authorization levels, post statuses, and comment statuses are represented as strings, but we provide a means to avoid magic strings in the code while dealing with these
+- While technically a part of step 3, we will annotate all `Id` fields with the `JsonProperty("id")` attribute.  RethinkDB will generate an `id` field for documents that do not have one, using it as the primary key, and this check is done case-sensitively.  Without this attribute, we would have to define a secondary index for our primary key, which wouldn't make much sense at all.
 
 #### Project-Specific Notes
 
