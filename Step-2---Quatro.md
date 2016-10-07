@@ -6,4 +6,92 @@ To be sure, these same problems exist in most OO realms, and developers manage t
 
 The language feature we're going to use is called **discriminated unions** (or "DUs" for short).  You've probably dealt with `enum`s in C#; that is the closest parallel to DUs, but there are significant differences.  Like `enum`s, DUs are an exhaustive list of all expected/valid values.  Unlike `enum`s, though, they are not wrappers over another type; they are their own type.  Also, each condition does not have to have the same type; it's perfectly valid to have a DU with one condition that has one type (or no type at all), and other condition with a completely different type.  (We don't use that with these types.)
 
-_TODO: stopped here_ 
+OK, enough talking; some code will help it make sense.  One of the forms of a DU is called a single-case discriminated union; it can be used to wrap primitives to make them more meaningful.  We'll create the following single-case DUs:
+
+    type CategoryId = CategoryId of string
+    type CommentId  = CommentId  of string 
+    type PageId     = PageId     of string
+    type PostId     = PostId     of string
+    type UserId     = UserId     of string
+    type WebLogId   = WebLogId   of string
+    
+    type Permalink = Permalink of string
+    type Tag       = Tag       of string
+    type Ticks     = Ticks     of int64
+    type TimeZone  = TimeZone  of string
+    type Url       = Url       of string
+
+It may be confusing that we're using the same name twice; the name after the `type` keyword defines the type, while the one after the equals sign defines the constructor for this type (`CategoryId "abc"` defines a category Id whose value is the string "abc").  We'll look at these implemented in a bit; next, though, we'll convert our static-classes-turned-modules into multi-case DUs.
+
+    type AuthorizationLevel =
+      | Administrator
+      | User
+    
+    type PostStatus =
+      | Draft
+      | Published
+    
+    type CommentStatus =
+      | Approved
+      | Pending
+      | Spam
+
+This is similar in concept to the single-case DUs, but there are no parameters required for the constructor.
+
+What does a record look like updated with these types?  Let's revisit the `Page` type we dissected for Tres.
+
+    type Page = {
+      [<JsonProperty("id")>]
+      Id : PageId
+      WebLogId : WebLogId
+      AuthorId : UserId
+      Title : string
+      Permalink : Permalink
+      PublishedOn : Ticks
+      UpdatedOn : Ticks
+      ShowInPageList : bool
+      Text : string
+      Revisions : Revision list
+      }
+    with
+      static member Empty = 
+        { Id             = PageId ""
+          WebLogId       = WebLogId ""
+          AuthorId       = UserId ""
+          Title          = ""
+          Permalink      = Permalink ""
+          PublishedOn    = Ticks 0L
+          UpdatedOn      = Ticks 0L
+          ShowInPageList = false
+          Text           = ""
+          Revisions      = []
+        }
+
+The only primitives\* we now have are the `Title` and `Text` fields (which are both free-form text) and the `ShowInPageList` (for which yes/no is sufficient, although we could create a `PageListVisibility` DU to constrain the yes/no values and distinguish them from others).  The compiler will prevent us from crossing boundaries on every other field in this type!
+
+Let's take a look at the `Empty` property on the `Post` type to see a multi-case DU in use.
+
+    static member Empty =
+        { Id              = PostId "new"
+          WebLogId        = WebLogId ""
+          AuthorId        = UserId ""
+          Status          = Draft
+          Title           = ""
+          Permalink       = ""
+          PublishedOn     = Ticks 0L
+          UpdatedOn       = Ticks 0L
+          Text            = ""
+          CategoryIds     = []
+          Tags            = []
+          Revisions       = []
+          }
+
+`Status` is defined as type `PostStatus`; to set its value, we simply have to write `Draft`.  No quotes, no dotted access\**, just `Status = Draft`.  (`Status = Spam` does not compile.)
+
+You can [review the entire set of types](https://github.com/danieljsummers/FromObjectsToFunctions/blob/7591d2ffb2292eb7a4332b263ce3d2833d963b0b/src/4-Freya-FSharp/Entities.fs) to see where these various DUs were used.  While we could certainly take this much further, these simple changes have made our types more meaningful, while eliminating a lot of the invalid states we could have assigned in our code.
+
+[[Back to Step 2|Step-2]]
+
+---
+
+\* - `string` is a primitive for our purposes here.
