@@ -2,6 +2,26 @@
 
 As we make the leap to F#, we're changing things around significantly.  Remember our [[discussion about the flat structure of an F# project|Step-1---Tres]]?  Instead of an `Entities` directory with a lot of little files, we'll define a single `Entities.fs` file in the root of the project.  Don't forget to add it to the list of compiled files in `project.json`; it should go above `HomeModule.fs`.
 
+Next up, we will change the static classes that we created to eliminate magic strings into modules.  The `AuthorizationLevel` type in C# looked like:
+
+    public static class AuthorizationLevel
+    {
+        const string Administrator = "Administrator";
+
+        const string User = "User";
+    }
+
+The F# version (within the namespace `Tres.Entities`):
+
+    [<RequireQualifiedAccess>]
+    module AuthorizationLevel =
+      [<Literal>]
+      let Administrator = "Administrator"
+      [<Literal>]
+      let User = "User"
+
+The `RequireQualifiedAccess` attribute means that this module cannot be `open`ed, which means that `Administrator` cannot ever be construed to be that value; it must be referenced as `AuthorizationLevel.Administrator`.  The `Literal` attribute means that these values can be used in places where a literal string is required.  (There is a specific place this will help us when we start writing code around these types.)  Also of note here is the different way F# defines attributes from the way C# does; instead of `[` `]` pairs, we use `[<` `>]` pairs.
+
 We are also going to change from class types to record types.  Record types can be thought of as `struct`s, though the comparison is not exact; record types are reference types, not value types, but they cannot be set to null **in code** _(huge caveat which we'll see in the next step)_ unless explicitly identified.  We're also going to embrace F#'s immutability-by-default qualities that will save us a heap of null checks (as well as those pesky situations where we forget to implement them).
 
 As a representative example, consider the `Page` type.  In C#, it looks like this:
@@ -82,7 +102,6 @@ F# requires record types to always have all fields defined.  F# also provides a 
 .  Note the default values for `Permalink`: in C#, it's null, but in F#, it's an empty string.  Now, certainly, you can use `String.IsNullOrEmpty()` to check for both of those, but we'll see some advantages to this lack of nullability as we continue to develop this project.
 
 A few syntax notes:
-- Attributes in F# are represented between `[<` `>]` pairs, as opposed to `[` `]` pairs in C#.  You see that with the `JsonProperty` attribute on the `Id` field.
 - `[]` represents an empty list in F#.  An F# list (as distinguished from `System.Collections.List` or `System.Collections.Generic.List<T>`) is also an immutable data structure; it consists of a head element, and a tail list.  It can be constructed by creating a new list with an element as its head and the existing list as its tail, and deconstructed by processing the head, then processing the head of the tail, etc.  (There are operators and functions to support that; we'll definitely use those as we go along.)  Items in a list are separated by semicolons; `[ "one"; "two"; "three" ]` represents a `string list` with three items.  It supports most all the collection operations you would expect, but there are some differences.
 - While not demonstrated here, arrays are defined between `[|` `|]` pairs, also with elements separated by semicolons.
 
