@@ -8,7 +8,7 @@ Establish a web request response with the least possible / complex code
 **[[Step 2|Step-2]]** - Data Model  
 Create the persistent types we'll use for our application
 
-**Step 3** - RethinkDB Connection  
+**[[Step 3|Step-3]]** - RethinkDB Connection  
 Configure and prepare a RethinkDB connection for use in our application
 
 **Step 4** - Framework Setup  
