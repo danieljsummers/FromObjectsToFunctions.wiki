@@ -11,11 +11,11 @@ It has other features, such as server clustering and change feeds, but these wil
 ### All Implementations
 
 Each of our implementations will allow for the following user-configurable options:
-- `hostname` - The hostname for the server; defaults to "localhost"
-- `port` - The port to use to connect to the server; defaults to 28015
-- `database` - The default database to use for queries that do not specify a database; defaults to "test"
-- `auth-key` - The authorization key to provide for the connection; defaults to "" (empty)
-- `timeout` - How long to wait when connecting; defaults to 20
+- `Hostname` - The hostname for the server; defaults to "localhost"
+- `Port` - The port to use to connect to the server; defaults to 28015
+- `Database` - The default database to use for queries that do not specify a database; defaults to "test"
+- `AuthKey` - The authorization key to provide for the connection; defaults to "" (empty)
+- `Timeout` - How long to wait when connecting; defaults to 20
 
 Additionally, we will write start-up code that ensures our requisite tables exist, and that each of these tables has the appropriate indexes.  To hold our documents, we will create the following tables:
 - Category
@@ -26,16 +26,18 @@ Additionally, we will write start-up code that ensures our requisite tables exis
 - WebLog
 
 We will be able to retrieve individual documents by Id without any further definition.  Additionally, we will create indexes to support the following scenarios:
-- Category retrieval by web log Id (used to generate lists of available categories)
-- Category retrieval by web log Id and slug (used to retrieve details for category archive pages)
-- Comment retrieval by post Id (used to retrieve comments for a post)
-- Page retrieval by web log Id (used to retrieve a list of pages)
-- Page retrieval by permalink (used to fulfill single page requests)
-- Post retrieval by web log Id (used many places)
-- Post retrieval by category Id (used to get posts for category archive pages)
-- Post retrieval by tag (used to get posts for tag archive pages)
-- User retrieval by e-mail address and password (used for log in)
+- Category retrieval by web log Id _(used to generate lists of available categories)_
+- Category retrieval by web log Id and slug _(used to retrieve details for category archive pages)_
+- Comment retrieval by post Id _(used to retrieve comments for a post)_
+- Page retrieval by web log Id _(used to retrieve a list of pages)_
+- Page retrieval by permalink _(used to fulfill single page requests)_
+- Post retrieval by web log Id _(used many places)_
+- Post retrieval by category Id _(used to get posts for category archive pages)_
+- Post retrieval by tag _(used to get posts for tag archive pages)_
+- User retrieval by e-mail address and password _(used for log in)_
 
 ### Individual Implementations
 
-_//TODO_
+**Uno** - [[In Depth|Step-3---Uno]]
+
+_//TODO: more dox_
