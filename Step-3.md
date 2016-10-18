@@ -38,6 +38,8 @@ We will be able to retrieve individual documents by Id without any further defin
 
 ### Individual Implementations
 
-**Uno** - [[In Depth|Step-3---Uno]]
+**Uno** - [[In Depth|Step-3---Uno]] - This has some more background information about the implementation of our RethinkDB model, so it's worth a read
+
+**Dos** - [[In Depth|Step-3---Dos]]
 
 _//TODO: more dox_
