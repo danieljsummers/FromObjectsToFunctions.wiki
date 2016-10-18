@@ -51,7 +51,7 @@ Note that the connection builder uses a fluent interface.  We just as well could
         ...etc...
         .Connect();
 
-We could then actual define this as a fat-arrow (`=>`) function and omit the return.  If C# were our final destination, that's a fine implementation; of course, it's not, and I've structured it this way to illustrate that we really only have to call the configuration methods that we've defined in our JSON file.
+We could then actually define this as a fat-arrow (`=>`) function and omit the return.  If C# were our final destination, that's a fine implementation; of course, it's not, and I've structured it this way to illustrate that we really only have to call the configuration methods for properties that we've specified in our JSON file.
 
 Note also that we are mutating the `conn` variable with the result of each builder call.  Do we need to do this?  I have no idea; if the C# driver is (under the hood) mutating itself, we don't; if it's returning a new version of the builder with a change made (the F#/immutable way of doing things), we do.  I certainly could find out (yay, open source!), but it's an implementation detail we don't need to know.  It's not wrong to do it this way, and in future implementations, we will be accomplishing the same thing without using mutation - at least in our code.
 
@@ -65,7 +65,7 @@ Many of the new APIs that are provided within .NET Core are implemented as exten
 
 In our overall plan for step 3, we defined several types of queries we want to be able to run against these tables.  While RethinkDB will create a table the first time you try to store a document in it, we cannot define indexes against them.  Indexes are the way RethinkDB avoids a complete table scan for documents; the concept is very similar to an index on a relational table.  Since we need to define these indexes before our application can use them, we'll need make sure the tables exist, so we can create indexes against them.
 
-We will not go line-by-line through `EnvironmentExtensions.cs`; it rather straightforward, and simply ensures that the database, tables, and indexes exist.  It is our first exposure to the RethinkDB API, though, so be sure to review the source to ensure you get a sense of how data access is designed to work in the RethinkDB driver.
+We will not go line-by-line through `EnvironmentExtensions.cs`; it's rather straightforward, and simply ensures that the database, tables, and indexes exist.  It is our first exposure to the RethinkDB API, though, so be sure to [review the source](https://github.com/danieljsummers/FromObjectsToFunctions/blob/824256e46aea4f7340afb97614a1dd05c0b77de0/src/1-AspNetCore-CSharp/Data/EnvironmentExtensions.cs) to ensure you get a sense of how data access is designed to work in the RethinkDB driver.
 
 #### Dependency Injection
 
