@@ -81,10 +81,10 @@ Here's the custom bootstrapper we'll use:
             {
                 base.ConfigureApplicationContainer(container);
                 
-               var cfg = DataConfig.FromJson(File.ReadAllText("data-config.json"));
-               var conn = cfg.CreateConnection();
-               conn.EstablishEnvironment(cfg.Database).GetAwaiter().GetResult();
-               container.Register(conn);
+                var cfg = DataConfig.FromJson(File.ReadAllText("data-config.json"));
+                var conn = cfg.CreateConnection();
+                conn.EstablishEnvironment(cfg.Database).GetAwaiter().GetResult();
+                container.Register(conn);
             }
         }
     }
