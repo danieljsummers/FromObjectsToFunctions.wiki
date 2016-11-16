@@ -47,4 +47,4 @@ Each of these not only evolves from step 2 to step 3, they also evolve as Uno mo
 
 **Tres** - [[In Depth|Step-3---Tres]]
 
-_//TODO: more dox_
+**Quatro** - [[In Depth|Step-4---Quatro]]
