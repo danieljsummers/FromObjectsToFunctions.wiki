@@ -1,5 +1,7 @@
 ### Data Model
 
+_(Feel free to browse [the checkpoint for step 2](https://github.com/danieljsummers/FromObjectsToFunctions/tree/step-2) as you follow along.)_
+
 #### Overview
 
 For our data model, we will begin with how we will store it.  At a high level:
