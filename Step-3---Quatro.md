@@ -2,4 +2,4 @@
 
 // TODO: write it up
 
-[Back to Step 3](https://github.com/danieljsummers/FromObjectsToFunctions/wiki/Step-3)
+[[Back to Step 3|Step-3]]
