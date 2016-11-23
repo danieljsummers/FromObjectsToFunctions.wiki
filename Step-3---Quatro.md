@@ -6,7 +6,18 @@ As with our previous versions, we'll start by adding the RethinkDB driver to `pr
 
 We'll use `Data.fs` in this project as well, but we'll do things a bit more functionally.  We'll use [Chiron](https://xyncro.tech/chiron/) to parse the JSON file, and we'll set up a discriminated union (DU) for our configuration parameters.
 
+First, to be able to use Chiron, we'll need the package.  Add the following line within the `dependencies` section:
 ```
+    "Chiron": "6.2.1",
+```
+
+Then, we'll start `Data.fs` with our DU.
+
+```
+namespace Quatro
+
+open Chiron
+...
 type ConfigParameter =
   | Hostname of string
   | Port     of int
@@ -21,7 +32,7 @@ This DU looks a bit different than the single-case DUs or enum-style DUs that [[
 type DataConfig = { Parameters : ConfigParameter list }
 ```
 
-We'll populate that through Chiron.
+We'll populate that using Chiron's `Json.parse` function.
 
 ```
 with
