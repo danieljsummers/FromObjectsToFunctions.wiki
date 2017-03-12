@@ -1,5 +1,7 @@
 # objects () |> functions
 
+**NOTE: This wiki content has been transferred to the project's [GitHub Pages][ghp] site.**
+
 This page serves / will serve as the table of contents for each step of the development process.  Below the TOC is a table with comparisons among the 4 projects.
 
 **[[Step 1|Step-1]]** - Hello World  
@@ -43,3 +45,5 @@ Provide RSS and Atom feeds for our content
 | Server | Kestrel | Kestrel | Kestrel | Kestrel |
 | Framework | ASP.NET Core | Nancy | Nancy | Freya |
 | Views | Razor | SSVE | SSVE | tbd |
+
+[ghp]: https://danieljsummers.github.io/FromObjectsToFunctions/
